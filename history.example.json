@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "date": "2024/3/25",
+      "timestamp": 1711340400000,
+      "temp": "15°C",
+      "feelsLike": "12°C",
+      "windScale": "3级",
+      "condition": "多云",
+      "feedback": "风好大，穿短裙冻感冒了"
+    },
+    {
+      "date": "2024/3/24",
+      "timestamp": 1711254000000,
+      "temp": "18°C",
+      "feelsLike": "16°C",
+      "windScale": "2级",
+      "condition": "晴",
+      "feedback": "今天穿得刚刚好，长袖加薄外套很舒服"
+    },
+    {
+      "date": "2024/3/22",
+      "timestamp": 1711080000000,
+      "temp": "8°C",
+      "feelsLike": "5°C",
+      "windScale": "4级",
+      "condition": "小雨",
+      "feedback": "下雨又冷，腿好冷，下次要穿厚裤子"
+    },
+    {
+      "date": "2024/3/20",
+      "timestamp": 1710907200000,
+      "temp": "22°C",
+      "feelsLike": "21°C",
+      "windScale": "1级",
+      "condition": "晴",
+      "feedback": "穿短袖有点晒，但整体还好"
+    },
+    {
+      "date": "2024/3/18",
+      "timestamp": 1710734400000,
+      "temp": "12°C",
+      "feelsLike": "9°C",
+      "windScale": "3级",
+      "condition": "阴",
+      "feedback": "穿了毛衣感觉有点冷，应该再加件外套的"
+    }
+  ]
+}

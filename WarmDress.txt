@@ -1,0 +1,66 @@
+这份 PRD 专门针对 Scriptable 环境进行设计。Scriptable 允许你使用 JavaScript 编写 iOS 桌面小组件，并能直接调用 iOS 系统功能（如定位、天气、文件存储）。
+
+Scriptable 插件 PRD：暖暖穿衣 (WarmDress)
+版本： v1.0
+
+平台： iOS - Scriptable App
+
+展现形式： 桌面小组件 (Medium/Large Size) + 点击交互
+
+1. 核心交互流程
+展示： 小组件在桌面上显示当前天气、AI 建议的穿衣方案。
+反馈： 女友点击小组件，弹出输入框询问：“宝宝今天感觉怎么样？”
+学习： 用户输入（如“风大，腿冷”）后，数据存入 iCloud。
+进化： 下次刷新时，脚本读取历史记录，AI 调整建议。
+2. 功能模块设计
+2.1 数据获取模块 (Data Fetching)
+定位 & 天气： 调用 Scriptable 内置的 Location 和 Weather 接口（或和风天气 API）。
+获取指标： 实时温度、体感温度、风力等级、天气状况（雨/雪/晴）。
+2.2 记忆存储模块 (Memory System)
+存储路径： 使用 Scriptable 的 FileManager.iCloud() 存储在 WarmDress/history.json。
+存储内容：
+最近 5-10 条反馈记录。
+格式：{ "date": "2023-10-27", "temp": "15°C", "feedback": "风好大，穿短裙冻感冒了" }
+2.3 AI 智能大脑 (OpenAI API)
+接口： 使用 Request 对象调用 OpenAI chat/completions。
+Prompt 策略：
+角色设定： “你是一个贴心的男友，根据天气和她怕冷的程度给建议。”
+上下文注入： 脚本自动读取 history.json 里的内容，拼接到 Prompt 中。
+示例： “当前15度。她曾反馈15度穿短裙会冷。请避开裙子建议，语气要温柔。”
+2.4 UI 渲染模块 (Widget UI)
+背景： 根据天气自动切换背景色（如晴天淡橙色，雨天灰蓝色，寒冷深蓝色）。
+内容排布：
+左侧/顶部： 当前温度、天气图标、最高/最低温。
+中心区域： AI 生成的穿衣建议（文字流）。
+底部状态： “已记录反馈 X 条，我越来越懂你了”。
+3. 交互逻辑 (Interaction)
+点击小组件：
+脚本检测到是在 Widget 之外运行（即点击触发）。
+弹出 Alert 输入框。
+用户输入反馈文字。
+脚本保存文字并重新请求 AI，更新小组件显示。
+4. 技术实现要点 (Scriptable 特有)
+API Key 管理： 在脚本顶部设置常量存储 OpenAI Key 和天气 Key。
+缓存机制： 由于小组件刷新频率受 iOS 限制，需将 AI 建议缓存到本地，避免每次刷新都消耗 API 额度。
+异步处理： 使用 async/await 处理天气请求和 AI 请求，确保 UI 不卡顿。
+5. 脚本结构伪代码 (Logic Outline)
+javascript
+// 1. 配置参数
+const OPENAI_API_KEY = "sk-xxx";
+const WEATHER_API_KEY = "xxx";
+
+// 2. 获取数据
+let weather = await getWeather();
+let history = readHistory(); // 从 iCloud 读取
+
+// 3. 判断运行环境
+if (config.runsInWidget) {
+  // 渲染小组件界面
+  let advice = await getAIAdvice(weather, history);
+  let widget = createWidget(weather, advice);
+  Script.setWidget(widget);
+} else {
+  // 用户点击了小组件，弹出反馈框
+  let feedback = await presentFeedbackInput();
+  saveFeedback(feedback, weather);
+}
